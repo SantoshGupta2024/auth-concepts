@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Access token debug</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 70rem; }
+        pre { background: #f4f4f4; padding: 1rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body>
+<h1>Access token held by the client</h1>
+<p>Granted scopes: <b th:text="${scopes}"></b></p>
+<p>Expires at: <b th:text="${expiresAt}"></b> &nbsp; Refresh token present: <b th:text="${hasRefreshToken}"></b></p>
+
+<h3>Header</h3>
+<pre th:text="${header}"></pre>
+<h3>Payload (claims)</h3>
+<pre th:text="${payload}"></pre>
+<h3>Raw (paste into jwt.io only for demo tokens - never for real ones)</h3>
+<pre th:text="${raw}"></pre>
+
+<p>The client may decode this for debugging, but the access token is meant for the <b>API</b>.
+    Its format is a contract between the auth server and the resource server, not the client.</p>
+<p><a href="/">Home</a> | <a href="/messages">Messages</a></p>
+</body>
+</html>

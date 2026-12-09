@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Totally Legit Prizes (attacker site)</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; max-width: 900px; background: #fff7f0; }
+  .banner { background: #9d0208; color: #fff; padding: 8px 12px; }
+  li { margin: 8px 0; }
+  code { background: #eee; padding: 1px 4px; }
+</style>
+</head>
+<body>
+<div class="banner"><b>ATTACKER SITE</b> - you are on <code id="origin"></code></div>
+<p id="sitenote"></p>
+<p>Each page below makes your browser send a request to the bank at <code>http://localhost:8082</code>.
+   The attacker never sees your password or cookie. It only relies on your browser attaching the bank's cookie.
+   After each attack, open the bank's <a href="http://localhost:8082/settings" target="_blank">request log</a>.</p>
+<ol>
+  <li><a href="transfer-post.html">Auto-submitting hidden form</a>: POST /transfer (100 to mallory), top-level navigation.</li>
+  <li><a href="email-post.html">Auto-submitting hidden form</a>: POST /change-email to <code>mallory@evil.example</code> (account takeover step 1).</li>
+  <li><a href="img-get.html">&lt;img src&gt; GET</a> to /transfer-get (25 to mallory), a background sub-resource request.</li>
+  <li><a href="link-get.html">"Claim your prize" link</a>: top-level GET to /transfer-get (50 to mallory).</li>
+  <li><a href="fetch.html">fetch() attacks</a>: "simple" POST vs a JSON POST that needs a CORS preflight.</li>
+</ol>
+<script>
+  document.getElementById('origin').textContent = location.origin;
+  var sameSite = location.hostname === 'localhost';
+  document.getElementById('sitenote').innerHTML = sameSite
+    ? '<b>Note:</b> you opened the attacker via <b>localhost</b>. localhost:8092 and localhost:8082 are different ORIGINS but the SAME SITE (ports are ignored for "site"), so SameSite cookies are still sent. Try SAMESITE_LAX from here and compare with <a href="http://127.0.0.1:8092/">http://127.0.0.1:8092/</a>.'
+    : '<b>Note:</b> you opened the attacker via <b>127.0.0.1</b>, which is a different SITE from localhost, so this is a genuine cross-site attack.';
+</script>
+</body>
+</html>

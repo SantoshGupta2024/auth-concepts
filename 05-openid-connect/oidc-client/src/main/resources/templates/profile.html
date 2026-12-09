@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ID token vs access token</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        pre { background: #f4f4f4; padding: .8rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+        .cols { display: flex; gap: 1.5rem; }
+        .cols > div { flex: 1; min-width: 0; }
+        td, th { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+        table { border-collapse: collapse; }
+    </style>
+</head>
+<body>
+<h1>Hello, <span th:text="${user.fullName} ?: ${user.subject}"></span></h1>
+
+<h2>Key ID token claims</h2>
+<table>
+    <tr><th>Claim</th><th>Value</th></tr>
+    <tr th:each="c : ${keyClaims}">
+        <td><code th:text="${c.key}"></code></td>
+        <td th:text="${c.value}"></td>
+    </tr>
+</table>
+<p><code>aud</code> = this client's id. <code>nonce</code> = the value this app put in the authorize
+    request; Spring checked it matches before accepting the login. <code>auth_time</code> = when you actually
+    typed your password at the auth server.</p>
+
+<h2>Side by side</h2>
+<div class="cols">
+    <div>
+        <h3>ID token - read by THIS app (the client)</h3>
+        <p>"Who logged in, when, at which IdP, for which client."</p>
+        <pre th:text="${idHeader}"></pre>
+        <pre th:text="${idPayload}"></pre>
+    </div>
+    <div>
+        <h3>Access token - sent to the API (resource server)</h3>
+        <p>"What the bearer is allowed to do." The client should treat it as opaque.</p>
+        <pre th:text="${atHeader}"></pre>
+        <pre th:text="${atPayload}"></pre>
+    </div>
+</div>
+
+<h2>UserInfo claims Spring fetched during login</h2>
+<pre th:text="${userInfoFromLogin}"></pre>
+
+<h3>Try it yourself with curl (token valid ~5 minutes)</h3>
+<pre th:text="'curl -H &quot;Authorization: Bearer ' + ${accessTokenRaw} + '&quot; http://localhost:9000/userinfo'"></pre>
+
+<p><a href="/">Home</a> | <a href="/userinfo">UserInfo</a> | <a href="/discovery">Discovery</a></p>
+<form method="post" th:action="@{/logout}">
+    <button type="submit">Log out (RP-initiated logout)</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>UserInfo</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 70rem; }
+        pre { background: #f4f4f4; padding: .8rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body>
+<h1>GET <span th:text="${issuer}"></span>/userinfo</h1>
+<p>Authenticated with the <b>access token</b> (not the ID token). Claims returned depend on the
+    scopes granted: <code>profile</code> gives name fields, <code>email</code> gives email fields.</p>
+<pre th:text="${result}"></pre>
+<h3>Same call with curl</h3>
+<pre th:text="'curl -H &quot;Authorization: Bearer ' + ${accessTokenRaw} + '&quot; ' + ${issuer} + '/userinfo'"></pre>
+<p><a href="/">Home</a> | <a href="/profile">Tokens</a></p>
+</body>
+</html>

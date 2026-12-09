@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>05 OIDC client</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 60rem; }
+        .box { border: 1px solid #ccc; padding: 1rem; margin: 1rem 0; border-radius: 6px; }
+    </style>
+</head>
+<body>
+<h1>OIDC Client (port 8086)</h1>
+<div class="box" th:if="${user == null}">
+    <p>You are not logged in to this app.</p>
+    <p><a href="/profile">Log in with the auth server (OpenID Connect)</a></p>
+</div>
+<div class="box" th:if="${user != null}">
+    <p>Logged in as <b th:text="${user.fullName} ?: ${user.subject}"></b>
+        (sub = <code th:text="${user.subject}"></code>)</p>
+    <ul>
+        <li><a href="/profile">ID token vs access token</a></li>
+        <li><a href="/userinfo">Call the UserInfo endpoint</a></li>
+    </ul>
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">Log out (RP-initiated logout)</button>
+    </form>
+</div>
+<p><a href="/discovery">Explore /.well-known/openid-configuration and JWKS</a> (no login needed)</p>
+</body>
+</html>

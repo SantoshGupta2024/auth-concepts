@@ -1,0 +1,35 @@
+<%@ page contentType="text/html;charset=UTF-8" import="demo.session.Html, demo.session.LabSettings, java.util.*" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Session &amp; Cookie Lab</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; max-width: 980px; }
+  nav a { margin-right: 8px; }
+  .box { background: #f4f6f8; border: 1px solid #ccd; padding: 8px 12px; margin: 12px 0; font-size: 13px; }
+  .ok { color: #0a7a0a; } .bad { color: #b00020; }
+  code, pre { background: #eee; padding: 1px 4px; }
+  td, th { border: 1px solid #ccc; padding: 3px 8px; text-align: left; }
+  table { border-collapse: collapse; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/account.jsp">Account (protected)</a>
+  <a href="/login">Login</a>
+  <a href="/theft.jsp">Cookie theft demo</a>
+  <a href="/lab">Cookie attribute lab</a>
+  <a href="/settings">Settings</a>
+  <a href="/evil/stolen">Attacker's loot</a>
+  <form method="post" action="/logout" style="display:inline"><button>Logout</button></form>
+</nav>
+<div class="box">
+  <b>Server view of this request</b><br>
+  Cookie header sent by browser: <code><%= Html.esc(request.getHeader("Cookie")) %></code><br>
+  Session id: <code><%= session.getId() %></code> &nbsp; new on this request: <%= session.isNew() %>
+  &nbsp; user: <b><%= Html.esc(session.getAttribute("user")) %></b>
+  &nbsp; maxInactiveInterval: <%= session.getMaxInactiveInterval() %>s<br>
+  Lab settings: <%= LabSettings.describe() %>
+</div>

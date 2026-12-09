@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>04 OAuth2 - Client App</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 60rem; }
+        .box { border: 1px solid #ccc; padding: 1rem; margin: 1rem 0; border-radius: 6px; }
+        code { background: #f4f4f4; padding: 0 .2rem; }
+    </style>
+</head>
+<body>
+<h1>Client App (OAuth2 client, port 8085)</h1>
+<p>This app never sees your password. It asks the authorization server (localhost:9000) for an
+    <b>access token</b> and uses it to call the Messages API (localhost:8084) on your behalf.</p>
+
+<div class="box">
+    <p>Authorized client in this session:
+        <b th:text="${authorized} ? 'YES - access token held in CLIENT_SESSION' : 'NO - next action will redirect to the auth server'"></b></p>
+    <ul>
+        <li><a href="/messages">Read messages</a> (needs scope <code>messages.read</code>)</li>
+        <li><a href="/token">Token debug page</a> (decoded access token)</li>
+    </ul>
+    <form method="post" th:action="@{/messages}">
+        <input name="text" placeholder="New message" required>
+        <button type="submit">Post message</button> (needs scope <code>messages.write</code>)
+    </form>
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">Forget token (local logout)</button>
+    </form>
+</div>
+<p>Note: OAuth2 alone does not tell this app <i>who</i> you are. It only holds a token that
+    lets it call the API. For identity, see 05-openid-connect.</p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+server:
+  port: 8088
+  servlet:
+    session:
+      cookie:
+        name: APPB_SESSION
+
+spring:
+  application:
+    name: app-b
+  security:
+    oauth2:
+      client:
+        registration:
+          app-b:
+            provider: spring
+            client-name: App B
+            client-id: app-b
+            client-secret: app-b-secret
+            client-authentication-method: client_secret_basic
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile
+        provider:
+          spring:
+            issuer-uri: http://localhost:9000
+
+demo:
+  app-name: App B
+  color: "#2da44e"
+  other-app-name: App A
+  other-app-url: http://localhost:8087/
+
+logging:
+  level:
+    org.springframework.security.oauth2.client: DEBUG
+    org.springframework.security.config.annotation.web.configurers.oauth2.client: DEBUG

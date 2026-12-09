@@ -1,0 +1,12 @@
+<h3>Request log (every state-changing request the bank received, newest first)</h3>
+<table>
+  <tr><th>Time</th><th>Mode</th><th>Request</th><th>Origin</th><th>Referer</th><th>Session cookie arrived?</th><th>Outcome</th></tr>
+  <% for (String[] e : Bank.events()) { %>
+  <tr>
+    <% for (int i = 0; i < e.length; i++) { %>
+      <td class="<%= i == 6 ? (e[i].startsWith("EXECUTED") ? "bad" : "ok") : "" %>"><%= Html.esc(e[i]) %></td>
+    <% } %>
+  </tr>
+  <% } %>
+</table>
+<p>Red outcome = the bank executed the request (if it came from the attacker site, the attack worked). Green = blocked.</p>

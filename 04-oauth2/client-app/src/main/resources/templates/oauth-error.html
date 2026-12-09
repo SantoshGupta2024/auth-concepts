@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Authorization failed</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 60rem; }
+        .error { background: #fde8e8; border: 1px solid #e99; padding: 1rem; border-radius: 6px; }
+    </style>
+</head>
+<body>
+<h1>Authorization was not granted</h1>
+<div class="error">
+    <p>error = <b th:text="${error} ?: '(none)'"></b></p>
+    <p>error_description = <span th:text="${description} ?: '(none)'"></span></p>
+</div>
+<div class="error" th:if="${strayCode}">
+    <p><b>A <code>code</code> arrived, but its <code>state</code> did not match the authorization request
+        stored in this browser's CLIENT_SESSION</b>, so Spring Security ignored it and never exchanged it.
+        This is the CSRF / login-injection protection that the <code>state</code> parameter provides.</p>
+</div>
+<p><code>access_denied</code> is what the authorization server sends back to the redirect_uri when the
+    user clicks <b>Cancel</b> on the consent screen. No code was issued, so no token exists.</p>
+<p><a href="/">Home</a></p>
+</body>
+</html>

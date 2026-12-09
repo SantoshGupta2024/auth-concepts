@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; max-width: 60rem; }
+        .error { background: #fde8e8; border: 1px solid #e99; padding: 1rem; border-radius: 6px; }
+        td, th { border: 1px solid #ccc; padding: .3rem .6rem; }
+        table { border-collapse: collapse; }
+    </style>
+</head>
+<body>
+<h1>Messages from the Resource Server (localhost:8084)</h1>
+
+<div class="error" th:if="${apiStatus}">
+    <h3>API returned HTTP <span th:text="${apiStatus}"></span></h3>
+    <p>WWW-Authenticate: <code th:text="${apiAuthenticate}"></code></p>
+    <p th:if="${apiStatus == 403}">403 = the token is valid but does not carry the scope this endpoint needs.
+        Did you untick a scope on the consent screen?</p>
+    <p th:if="${apiStatus == 401}">401 = no token, or the token is invalid/expired.</p>
+</div>
+
+<table th:if="${messages}">
+    <tr><th>Text</th><th>Author (sub)</th><th>Client (aud)</th><th>Created</th></tr>
+    <tr th:each="m : ${messages}">
+        <td th:text="${m.text}"></td>
+        <td th:text="${m.author}"></td>
+        <td th:text="${m.via}"></td>
+        <td th:text="${m.createdAt}"></td>
+    </tr>
+</table>
+
+<form method="post" th:action="@{/messages}">
+    <input name="text" placeholder="New message" required>
+    <button type="submit">Post message</button>
+</form>
+<p><a href="/">Home</a> | <a href="/token">Token debug</a></p>
+</body>
+</html>

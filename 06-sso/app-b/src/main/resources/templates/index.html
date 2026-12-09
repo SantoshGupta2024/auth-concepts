@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${appName}">App</title>
+    <style th:inline="css">
+        body { font-family: sans-serif; margin: 0; }
+        header { background: [[${color}]]; color: white; padding: 1rem 2rem; }
+        main { padding: 1rem 2rem; max-width: 60rem; }
+        td, th { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+        table { border-collapse: collapse; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 th:text="${appName}">App</h1>
+    <span>Local session id: <code th:text="${sessionId}"></code></span>
+</header>
+<main>
+    <div th:if="${user == null}">
+        <p>Not logged in to <b th:text="${appName}"></b>.</p>
+        <p><a href="/secure">Log in (via the auth server at localhost:9000)</a></p>
+    </div>
+
+    <div th:if="${user != null}">
+        <p>Logged in as <b th:text="${user.fullName} ?: ${user.subject}"></b>.</p>
+        <table>
+            <tr><th>ID token claim</th><th>Value</th></tr>
+            <tr th:each="c : ${claims}">
+                <td><code th:text="${c.key}"></code></td>
+                <td th:text="${c.value}"></td>
+            </tr>
+        </table>
+        <p>Compare with the other app: <code>auth_time</code> and <code>sid</code> are the SAME (one login at the
+            auth server, one IdP session), while <code>aud</code> and <code>iat</code> differ (each app got its own ID token).</p>
+        <form method="post" th:action="@{/logout}">
+            <button type="submit">Log out (RP-initiated: ends this app's session AND the auth server session)</button>
+        </form>
+    </div>
+
+    <p><a th:href="${otherAppUrl} + 'secure'">Open <span th:text="${otherAppName}"></span> (protected page)</a></p>
+</main>
+</body>
+</html>
